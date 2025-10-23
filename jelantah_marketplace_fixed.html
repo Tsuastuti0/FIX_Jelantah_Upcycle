@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>JELCLE - Jelantah Upcycle</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #4CAF50;
+      cursor: pointer;
+    }
+
+    .logo-image {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+    }
+
+    /* Hamburger Menu Button */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: #333;
+      cursor: pointer;
+      z-index: 101;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-item {
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s;
+      cursor: pointer;
+      padding: 8px 16px;
+      border-radius: 20px;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      color: #4caf50;
+      background: rgba(76, 175, 80, 0.1);
+    }
+
+    .user-section {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .user-info {
+      background: rgba(76, 175, 80, 0.1);
+      color: #4caf50;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+    }
+
+    .logout-btn {
+      background: rgba(255, 82, 82, 0.1);
+      color: #ff5252;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .logout-btn:hover {
+      background: #ff5252;
+      color: white;
+    }
+
+    /* Customer Support Button */
+    .cs-btn {
+      background: linear-gradient(45deg, #FF6B6B, #FF8E53);
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cs-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .hero {
+      text-align: center;
+      color: white;
+      margin-bottom: 3rem;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(45deg, #ffd700, #ffa500);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 1.5rem;
+      border-radius: 20px;
+      text-align: center;
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #ffd700;
+    }
+
+    /* File Upload Styles */
+.file-upload-container {
+  margin-bottom: 1.5rem;
+}
+
+.file-upload-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.file-upload-area {
+  border: 2px dashed #e0e0e0;
+  border-radius: 10px;
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  background: #f9f9f9;
+}
+
+.file-upload-area:hover {
+  border-color: #4caf50;
+  background: #f0f9f0;
+}
+
+.file-upload-area.dragover {
+  border-color: #4caf50;
+  background: #e8f5e8;
+}
+
+.file-upload-icon {
+  font-size: 3rem;
+  color: #4caf50;
+  margin-bottom: 1rem;
+}
+
+.file-upload-text {
+  margin-bottom: 1rem;
+  color: #666;
+}
+
+.file-upload-btn {
+  background: #4caf50;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.file-upload-btn:hover {
+  background: #45a049;
+}
+
+/* Simple File Upload */
+.upload-simple {
+    margin-bottom: 1.5rem;
+}
+
+.upload-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.upload-input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    background: white;
+    cursor: pointer;
+}
+
+.upload-input:focus {
+    outline: none;
+    border-color: #4caf50;
+}
+
+.upload-hint {
+    display: block;
+    margin-top: 0.5rem;
+    color: #666;
+    font-size: 0.8rem;
+}
+
+.file-input {
+  display: none;
+}
+
+.file-preview-container {
+  margin-top: 1rem;
+  display: none;
+}
+
+.file-preview {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #f0f9f0;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+}
+
+.file-preview-icon {
+  font-size: 2rem;
+  color: #4caf50;
+}
+
+.file-preview-info {
+  flex: 1;
+}
+
+.file-preview-name {
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.file-preview-size {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.file-remove-btn {
+  background: none;
+  border: none;
+  color: #ff5252;
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 0.3rem;
+  border-radius: 50%;
+  transition: background 0.3s;
+}
+
+.file-remove-btn:hover {
+  background: rgba(255, 82, 82, 0.1);
+}
+
+    /* Chart Styles */
+    .chart-container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 2rem;
+      border-radius: 20px;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .chart-container h3 {
+      color: #333;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 2rem;
+    }
+
+    .chart-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      min-height: 300px;
+      position: relative;
+    }
+
+    .chart-card canvas {
+      max-height: 280px;
+    }
+
+    .main-content {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      margin-bottom: 2rem;
+    }
+
+    /* Products Grid */
+    .products-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .search-box {
+      padding: 0.8rem 1rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 25px;
+      width: 300px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: #4CAF50;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      border: 1px solid #e0e0e0;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: all 0.3s;
+      background: white;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-image {
+      height: 200px;
+      background: linear-gradient(45deg, #ffe066, #ff6b35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: white;
+    }
+
+    .product-info {
+      padding: 1.5rem;
+    }
+
+    .seller-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      background: #f9f9f9;
+      border-radius: 10px;
+    }
+
+    .seller-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+    }
+
+    .product-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      color: #333;
+    }
+
+    .quality-badges {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: #e8f5e8;
+      color: #4caf50;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    .product-description {
+      color: #666;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .product-price {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #4caf50;
+      margin-bottom: 1rem;
+    }
+
+    .blockchain-info {
+      background: #f8f9ff;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      border-left: 4px solid #667eea;
+    }
+
+    .blockchain-info h4 {
+      color: #667eea;
+      margin-bottom: 0.5rem;
+    }
+
+    .blockchain-info p {
+      font-size: 0.8rem;
+      color: #666;
+      margin-bottom: 0.3rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(45deg, #4caf50, #45a049);
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+      transition: transform 0.3s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #4caf50;
+    }
+
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* Tracking */
+    .tracking-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      margin-bottom: 2rem;
+    }
+
+    /* Education */
+    .education-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      margin-bottom: 2rem;
+    }
+
+    .education-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .blockchain-features {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 15px;
+      margin: 2rem 0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .feature-item {
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .welcome-banner {
+      background: linear-gradient(45deg, #4caf50, #45a049);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 15px;
+      margin-bottom: 2rem;
+      text-align: center;
+      animation: slideDown 0.5s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-20px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.4);
+    }
+
+    .modal-content {
+      background-color: #fefefe;
+      margin: 5% auto;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 500px;
+      position: relative;
+    }
+
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      cursor: pointer;
+    }
+
+    .close:hover,
+    .close:focus {
+      color: #000;
+    }
+
+    .reward-item {
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      transition: transform 0.2s;
+    }
+
+    .reward-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .footer {
+      text-align: center;
+      color: white;
+      opacity: 0.8;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+
+    /* Mobile Responsive */
+    @media only screen and (max-width: 768px) {
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: rgba(255, 255, 255, 0.98);
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1rem;
+        transition: left 0.3s ease;
+        overflow-y: auto;
+      }
+
+      .nav-menu.active {
+        left: 0;
+      }
+
+      .nav-item {
+        width: 100%;
+        padding: 12px;
+        text-align: left;
+      }
+
+      .user-section {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.8rem;
+      }
+
+      .btn-secondary,
+      .cs-btn,
+      .logout-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .chart-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .products-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-box {
+        width: 100%;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .seller-info {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+      <div class="logo" onclick="showPage('beranda')">
+        <img src="images/logo.png" class="logo-image" alt="JELCLE Logo" onerror="this.style.display='none'">
+        JELCLE
+      </div>
+      
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+        ☰
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <a class="nav-item active" onclick="showPage('beranda')">Beranda</a>
+        <a class="nav-item" onclick="showPage('jual-minyak')">Jual Minyak</a>
+        <a class="nav-item" onclick="showPage('beli-minyak')">Beli Minyak</a>
+        <a class="nav-item" onclick="showPage('tracking')">Tracking</a>
+        <a class="nav-item" onclick="showPage('edukasi')">Edukasi</a>
+        
+        <div class="user-section">
+          <div class="user-info" id="userInfo">
+            👤 <span id="userEmail">user@jelcle.com</span>
+            &nbsp;•&nbsp; <span id="userPoints">0 pts</span>
+          </div>
+
+          <button class="btn-secondary" onclick="loadRewardsCatalog()">
+            🎁 Rewards
+          </button>
+
+          <button class="cs-btn" onclick="openCSModal()">
+            🎧 Support
+          </button>
+
+          <button class="logout-btn" id="logoutBtn" onclick="logout()" style="display: none;">Logout</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="welcome-banner">
+      🎉 Selamat datang di JELCLE (Jelantah Upcycle)! Anda login sebagai <strong id="welcomeRole">User</strong>
+    </div>
+
+    <!-- HALAMAN BERANDA -->
+    <div id="beranda" class="page active">
+      <section class="hero">
+        <h1>Marketplace Minyak Jelantah Berbasis Blockchain</h1>
+        <p>Platform terpercaya untuk jual beli minyak jelantah dengan transparansi penuh menggunakan teknologi blockchain</p>
+
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-number" id="totalTransactions">0</div>
+            <div>Total Transaksi</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="activeSellers">0</div>
+            <div>Penjual Aktif</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="totalOilSold">0L</div>
+            <div>Minyak Terjual</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">4.8⭐</div>
+            <div>Rating Platform</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Analytics Charts -->
+      <div class="chart-container">
+        <h3>📊 Analytics & Reports</h3>
+        <div class="chart-grid">
+          <div class="chart-card">
+            <canvas id="carbonChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <canvas id="salesTrendChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="blockchain-features">
+        <h2 style="text-align: center; margin-bottom: 1rem">🔗 Keunggulan JELCLE (Jelantah Upcycle)</h2>
+        <div class="features-grid">
+          <div class="feature-item">
+            <div class="feature-icon">🔒</div>
+            <h4>Transparency</h4>
+            <p>Setiap transaksi tercatat permanen dan dapat diverifikasi</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">📍</div>
+            <h4>Traceability</h4>
+            <p>Lacak asal minyak jelantah dari sumber hingga pengolahan</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">✅</div>
+            <h4>Smart Contract</h4>
+            <p>Pembayaran otomatis setelah verifikasi kualitas</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🏆</div>
+            <h4>Reward System</h4>
+            <p>Dapatkan token reward untuk kontribusi lingkungan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HALAMAN JUAL MINYAK -->
+     <div id="jual-minyak" class="page">
+        <div class="main-content">
+          <h1>📦 Jual Minyak Jelantah Anda</h1>
+          <p style="margin-bottom: 2rem; color: #666">
+            Daftarkan minyak jelantah Anda dan dapatkan keuntungan dengan sistem
+            blockchain yang transparan
+          </p>
+
+          <form id="sellForm">
+            <div class="form-group">
+              <label for="productName">Nama Produk</label>
+              <input
+                type="text"
+                id="productName"
+                class="form-input"
+                placeholder="Contoh: Minyak Jelantah Berkualitas Tinggi"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="quantity">Jumlah (Liter)</label>
+              <input
+                type="number"
+                id="quantity"
+                class="form-input"
+                placeholder="50"
+                min="1"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="price">Harga per Liter (Rp)</label>
+              <input
+                type="number"
+                id="price"
+                class="form-input"
+                placeholder="8000"
+                min="1000"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="location">Lokasi</label>
+              <input
+                type="text"
+                id="location"
+                class="form-input"
+                placeholder="Jakarta Selatan"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="description">Deskripsi Produk</label>
+              <textarea
+                id="description"
+                class="form-input form-textarea"
+                placeholder="Jelaskan kondisi minyak jelantah, asal usul, dan informasi penting lainnya..."
+                required
+              ></textarea>
+            </div>
+            <div class="form-group">
+  <label for="fileInput">Foto Produk</label>
+  <input type="file" id="fileInput" class="form-input" accept="image/*" multiple required>
+  <small style="color: #666;">Unggah satu atau beberapa foto minyak jelantah Anda</small>
+</div>
+
+            <button type="button" id="btnSmartContract" class="btn-primary" onclick="submitSellForm()">
+              🔗 Daftarkan Produk (Simulasi Smart Contract)
+            </button>
+          </form>
+
+          <div
+            style="
+              margin-top: 2rem;
+              padding: 1.5rem;
+              background: #e8f5e8;
+              border-radius: 10px;
+              border-left: 4px solid #4caf50;
+            "
+          >
+            <h4 style="color: #4caf50; margin-bottom: 0.5rem">
+              💡 Tips Sukses Jual Minyak Jelantah:
+            </h4>
+            <ul style="color: #666; margin-left: 1rem">
+              <li>
+                Pastikan minyak telah disaring dari kotoran dan sisa makanan
+              </li>
+              <li>Berikan deskripsi yang detail dan jujur</li>
+              <li>Set harga yang kompetitif sesuai kualitas</li>
+              <li>Respond cepat terhadap pertanyaan pembeli</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    <!-- HALAMAN BELI MINYAK -->
+    <div id="beli-minyak" class="page">
+      <div class="main-content">
+        <div class="products-header">
+          <h1>🛒 Beli Minyak Jelantah</h1>
+          <input type="text" id="searchFilter" placeholder="🔍 Cari produk..." onkeyup="filterProducts()" class="search-box">
+        </div>
+        
+        <div id="productsGrid" class="products-grid">
+          <!-- Products will be loaded here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- HALAMAN TRACKING -->
+    <div id="tracking" class="page">
+      <div class="main-content">
+        <h1>📦 Tracking & Traceability</h1>
+        
+        <div class="tracking-card">
+          <h3>🔍 Lacak Pesanan</h3>
+          <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+            <input type="text" id="trackingCode" class="form-input" placeholder="Masukkan kode tracking (contoh: JC-2024-123456)" style="flex: 1;">
+            <button class="btn-primary" onclick="trackOrder()" style="width: auto;">Lacak</button>
+          </div>
+        </div>
+
+        <div class="tracking-card">
+          <h3>📋 Tracking Saya</h3>
+          <div id="myTrackingCodes">
+            <!-- Tracking codes will be loaded here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HALAMAN EDUKASI -->
+    <div id="edukasi" class="page">
+        <div class="main-content">
+          <h1>📚 Edukasi Minyak Jelantah</h1>
+          <p style="margin-bottom: 2rem; color: #666">
+            Pelajari tentang pengelolaan minyak jelantah yang baik dan dampaknya bagi lingkungan
+          </p>
+
+          <!-- Potongan Artikel 1 -->
+          <div class="education-card">
+            <h3 style="color: #4caf50;">Manfaat Daur Ulang</h3>
+            <p>
+              Mengurangi pencemaran air dan tanah, mengurangi emisi gas rumah kaca hingga 80%. 
+              <a href="https://www.merdeka.com/peristiwa/tahukah-anda-uncen-ajarkan-warga-papua-ubah-minyak-jelantah-jadi-biodiesel-untuk-energi-mandiri-467979-mvk.html" target="_blank">Lihat Selengkapnya</a>
+            </p>
+          </div>
+
+          <!-- Potongan Artikel 2 -->
+          <div class="education-card">
+            <h3 style="color: #ff9800;">Bahaya Membuang Sembarangan</h3>
+            <p>
+              1 liter minyak dapat mencemari 1000 liter air, menyumbat saluran air dan pipa. 
+              <a href="https://www.sustainlifetoday.com/stop-buang-minyak-jelantah-sembarangan-ini-dampaknya/" target="_blank">Lihat Selengkapnya</a>
+            </p>
+          </div>
+
+          <!-- Potongan Artikel 3 -->
+          <div class="education-card">
+            <h3 style="color: #667eea;">Cara Pengumpulan yang Benar</h3>
+            <p>
+              Biarkan minyak mendingin setelah digunakan, saring untuk menghilangkan sisa makanan. 
+              <a href="https://minyakjelantah.com/10-manfaat-daur-ulang-minyak-jelantah/" target="_blank">Lihat Selengkapnya</a>
+            </p>
+          </div>
+          <div class="education-card">
+            <h3 style="color: #dc4992;">Olahan Minyak Jelantah yang Ramah Lingkungan</h3>
+            <p>
+              Biarkan minyak mendingin setelah digunakan, saring untuk menghilangkan sisa makanan. 
+              <a href="https://www.goodnewsfromindonesia.id/short/minyak-jelantah-pengertian-dan-manfaat-olahannya-yang-ramah-lingkungan" target="_blank">Lihat Selengkapnya</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- Customer Support Modal -->
+  <div id="csModal" class="modal">
+    <div class="modal-content" style="max-width: 400px;">
+      <span class="close" onclick="closeCSModal()">&times;</span>
+      <h2>🎧 Customer Support</h2>
+      <div style="padding: 2rem; text-align: center; background: #f8f9ff; border-radius: 10px; margin-top: 1rem;">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">🚧</div>
+        <h3 style="color: #667eea; margin-bottom: 0.5rem;">Fitur dalam Pengembangan</h3>
+        <p style="color: #666;">Tim kami sedang bekerja keras untuk menghadirkan layanan customer support terbaik untuk Anda. Harap bersabar!</p>
+        <div style="margin-top: 1.5rem; padding: 1rem; background: white; border-radius: 8px;">
+          <p style="font-size: 0.9rem; color: #333; margin-bottom: 0.5rem;"><strong>Sementara waktu, hubungi kami di:</strong></p>
+          <p style="color: #4CAF50; font-weight: bold;">📧 support@jelcle.com</p>
+          <p style="color: #4CAF50; font-weight: bold;">📱 +62 812-3456-7890</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rewards Modal -->
+  <div id="rewardsModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModalById('rewardsModal')">&times;</span>
+      <h2 style="margin-bottom: 15px;">🎁 Rewards & Vouchers</h2>
+      <div id="rewardsList">
+        <!-- Rewards will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2025 JELCLE - Transforming Waste Oil into Value with Blockchain Technology</p>
+    <p>🌱 Smart Rewards for Smart Recycling</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+  <script>
+    // ---------- Auth helpers (Local Storage) ----------
+    const STORAGE_KEY_CURRENT = 'jelantah_current_user';
+    const STORAGE_KEY_USERS = 'jelantah_users';
+    const STORAGE_KEY_PRODUCTS = 'jelantah_products';
+    const STORAGE_KEY_TRANSACTIONS = 'jelantah_transactions';
+    const STORAGE_KEY_TRACKING = 'jelantah_tracking_codes';
+
+    function getCurrentUser() {
+      try { 
+        const sessionUser = sessionStorage.getItem(STORAGE_KEY_CURRENT);
+        if (sessionUser) return JSON.parse(sessionUser);
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_CURRENT) || 'null'); 
+      }
+      catch (e) { 
+        console.warn('getCurrentUser parse error', e); 
+        return null; 
+      }
+    }
+
+    function setCurrentUser(userObj) {
+      if (!userObj) {
+        sessionStorage.removeItem(STORAGE_KEY_CURRENT);
+        localStorage.removeItem(STORAGE_KEY_CURRENT);
+      } else {
+        sessionStorage.setItem(STORAGE_KEY_CURRENT, JSON.stringify(userObj));
+        localStorage.setItem(STORAGE_KEY_CURRENT, JSON.stringify(userObj));
+      }
+    }
+
+    // Initialize data storage
+    function initializeData() {
+      if (!localStorage.getItem(STORAGE_KEY_PRODUCTS)) {
+        const initialProducts = [
+          {
+            id: 'product1',
+            productName: 'Minyak Jelantah Berkualitas Tinggi',
+            price: 8000,
+            location: 'Jakarta Selatan',
+            description: 'Minyak jelantah dari rumah makan dengan kualitas terjamin, sudah disaring dan bebas kontaminan.',
+            quantity: 50,
+            seller: 'Rumah Makan Padang',
+            qualityScore: 95,
+            txHash: '0x1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0t1u2v3w4x5y6z',
+            createdAt: new Date().toISOString()
+          },
+          {
+            id: 'product2',
+            productName: 'Bulk Minyak Jelantah Restaurant',
+            price: 6500,
+            location: 'Jakarta Selatan',
+            description: 'Minyak jelantah dalam jumlah besar dari restaurant chain, cocok untuk pengolahan biodiesel.',
+            quantity: 200,
+            seller: 'KFC Kemang',
+            qualityScore: 88,
+            txHash: '0x4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0t1u2v3w4x5y6z1a2b',
+            createdAt: new Date().toISOString()
+          }
+        ];
+        localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(initialProducts));
+      }
+
+      if (!localStorage.getItem(STORAGE_KEY_TRANSACTIONS)) {
+        localStorage.setItem(STORAGE_KEY_TRANSACTIONS, JSON.stringify([]));
+      }
+
+      if (!localStorage.getItem(STORAGE_KEY_TRACKING)) {
+        localStorage.setItem(STORAGE_KEY_TRACKING, JSON.stringify([]));
+      }
+
+      // Initialize current user if not exists
+      if (!getCurrentUser()) {
+        const demoUser = {
+          email: 'user@jelcle.com',
+          name: 'Demo User',
+          points: 150,
+          role: 'User'
+        };
+        setCurrentUser(demoUser);
+      }
+    }
+
+    // Update header / points / user UI
+    function updateUserUI() {
+      const u = getCurrentUser();
+      const emailEl = document.getElementById('userEmail');
+      const pointsEl = document.getElementById('userPoints');
+      const welcomeRole = document.getElementById('welcomeRole');
+      const logoutBtn = document.getElementById('logoutBtn');
+
+      if (u && u.email) {
+        if (emailEl) emailEl.textContent = u.email;
+        if (pointsEl) pointsEl.textContent = `${u.points !== undefined ? u.points : 0} pts`;
+        if (welcomeRole) welcomeRole.textContent = u.role || 'User';
+        if (logoutBtn) logoutBtn.style.display = 'inline-block';
+      } else {
+        if (emailEl) emailEl.textContent = 'user@jelcle.com';
+        if (pointsEl) pointsEl.textContent = '0 pts';
+        if (welcomeRole) welcomeRole.textContent = 'User';
+        if (logoutBtn) logoutBtn.style.display = 'none';
+      }
+    }
+
+    // ---------- small utilities ----------
+    function numberWithCommas(x){
+      if(x === undefined || x === null) return '';
+      const n = typeof x === 'number' ? x : parseFloat(String(x).replace(/[^\d.-]/g,''));
+      if (isNaN(n)) return String(x);
+      return n.toLocaleString('id-ID');
+    }
+
+    function escapeHtml(s){ 
+      if(!s) return ''; 
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); 
+    }
+
+    // Generate blockchain hash
+    function generateBlockchainHash() {
+      return '0x' + Math.random().toString(16).substring(2, 64) + Math.random().toString(16).substring(2, 64);
+    }
+
+    // Generate tracking code
+    function generateTrackingCode() {
+      return 'JC-' + new Date().getFullYear() + '-' + (Math.floor(Math.random() * 900000) + 100000);
+    }
+
+    // ---------- Page navigation ----------
+    function showPage(pageName){
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(p => p.classList.remove('active'));
+
+      const navItems = document.querySelectorAll('.nav-item');
+      navItems.forEach(i => i.classList.remove('active'));
+
+      const target = document.getElementById(pageName);
+      if (!target) return;
+      target.classList.add('active');
+
+      // set nav active
+      Array.from(navItems).forEach(item => {
+        if (item.textContent.toLowerCase().includes(pageName.replace('-',' '))) {
+          item.classList.add('active');
+        }
+      });
+
+      // Load specific page content
+      if (pageName === 'beli-minyak') loadProducts();
+      if (pageName === 'tracking') updateMyTrackingCodes();
+      if (pageName === 'beranda') {
+        setTimeout(initializeCharts, 100);
+        // Update stats
+        const products = JSON.parse(localStorage.getItem(STORAGE_KEY_PRODUCTS) || '[]');
+        const transactions = JSON.parse(localStorage.getItem(STORAGE_KEY_TRANSACTIONS) || '[]');
+        
+        document.getElementById('totalTransactions').textContent = transactions.length;
+        document.getElementById('activeSellers').textContent = new Set(products.map(p => p.seller)).size;
+        
+        const totalOilSold = transactions.reduce((sum, tx) => sum + (tx.quantity || 0), 0);
+        document.getElementById('totalOilSold').textContent = numberWithCommas(totalOilSold) + 'L';
+      }
+    }
+
+    // ---------- Logout ----------
+    function logout(){
+      setCurrentUser(null);
+      window.location.href = 'auth.html';
+    }
+
+    // ---------- Products: load & render ----------
+    let productsCache = [];
+
+    function loadProducts() {
+      const grid = document.getElementById('productsGrid');
+      if (!grid) return;
+      
+      grid.innerHTML = '<p style="text-align:center;padding:2rem">⏳ Memuat produk...</p>';
+      
+      try {
+        productsCache = JSON.parse(localStorage.getItem(STORAGE_KEY_PRODUCTS) || '[]');
+        
+        grid.innerHTML = '';
+        
+        if (productsCache.length === 0) {
+          grid.innerHTML = `<p style="color:#666; text-align:center; padding:2rem">Belum ada produk tersedia. Silakan daftarkan minyak jelantah di halaman Jual Minyak.</p>`;
+          return;
+        }
+        
+        productsCache.forEach(p => {
+          const priceLabel = p.price ? `Rp ${numberWithCommas(p.price)}/L` : '-';
+          const qualityScore = p.qualityScore || Math.floor(Math.random() * 20) + 80;
+          const carbonCredits = (qualityScore / 100 * 5).toFixed(1);
+          
+          const el = document.createElement('div');
+          el.className = 'product-card';
+          el.dataset.location = p.location || '';
+          el.dataset.grade = qualityScore > 90 ? 'A' : (qualityScore > 80 ? 'B' : 'C');
+          el.innerHTML = `
+          <div class="product-image">🛢️</div>
+          <div class="product-info">
+            <div class="seller-info">
+              <div class="seller-avatar">${p.seller ? p.seller.substring(0, 2).toUpperCase() : 'SL'}</div>
+              <div>
+                <strong>${escapeHtml(p.seller || 'Seller')}</strong>
+                <div style="font-size:0.8rem;color:#666">${escapeHtml(p.location || '')} • ⭐ ${(qualityScore / 20).toFixed(1)}</div>
+              </div>
+            </div>
+            <div class="product-title">${escapeHtml(p.productName)}</div>
+            <div class="quality-badges">
+              <span class="badge">${p.quantity > 100 ? 'Bulk' : 'Standard'}</span>
+              <span class="badge">Verified</span>
+            </div>
+            <div class="product-description">${escapeHtml(p.description)}</div>
+            <div class="product-price">${priceLabel}</div>
+            <div class="blockchain-info">
+              <h4>🔗 Blockchain Info</h4>
+              <p><strong>Hash:</strong> ${escapeHtml(String(p.txHash || generateBlockchainHash()).slice(0, 16))}...</p>
+              <p><strong>Quality Score:</strong> ${qualityScore}/100</p>
+              <p><strong>Carbon Credits:</strong> ${carbonCredits} kg CO₂</p>
+            </div>
+            <button class="btn-primary" onclick="buyProduct('${escapeHtml(p.id)}')">
+              🛒 Beli Sekarang
+            </button>
+          </div>
+          `;
+          grid.appendChild(el);
+        });
+      } catch (e) {
+        console.error(e);
+        grid.innerHTML = `<p style="color:red; text-align:center; padding:2rem">Gagal memuat produk: ${escapeHtml(e.message)}</p>`;
+      }
+    }
+
+    // Filter products
+    function filterProducts() {
+      const searchTerm = document.getElementById('searchFilter').value.toLowerCase();
+      const productCards = document.querySelectorAll('.product-card');
+      
+      productCards.forEach(card => {
+        const title = card.querySelector('.product-title').textContent.toLowerCase();
+        const location = card.dataset.location.toLowerCase();
+        const grade = card.dataset.grade.toLowerCase();
+        
+        if (title.includes(searchTerm) || location.includes(searchTerm) || grade.includes(searchTerm)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Buy product
+    function buyProduct(productId){
+      const user = getCurrentUser();
+      if (!user) {
+        alert('Silakan login terlebih dahulu!');
+        return;
+      }
+      
+      const product = productsCache.find(p => p.id === productId);
+      if (!product) {
+        alert('Produk tidak ditemukan!');
+        return;
+      }
+      
+      const quantity = prompt(`Masukkan jumlah liter yang ingin dibeli (Tersedia: ${product.quantity}L):`, '1');
+      if (!quantity) return;
+      
+      const qty = parseInt(quantity);
+      if (isNaN(qty) || qty <= 0) {
+        alert('Jumlah harus angka positif!');
+        return;
+      }
+      
+      if (qty > product.quantity) {
+        alert(`Stok tidak mencukupi! Hanya tersedia ${product.quantity}L.`);
+        return;
+      }
+      
+      const totalPrice = qty * product.price;
+      const confirmBuy = confirm(`Konfirmasi pembelian:\n\n${product.productName}\n${qty}L x Rp ${numberWithCommas(product.price)} = Rp ${numberWithCommas(totalPrice)}\n\nLanjutkan?`);
+      
+      if (!confirmBuy) return;
+      
+      const txHash = generateBlockchainHash();
+      const trackingCode = generateTrackingCode();
+      
+      product.quantity -= qty;
+      localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(productsCache));
+      
+      const transactions = JSON.parse(localStorage.getItem(STORAGE_KEY_TRANSACTIONS) || '[]');
+      transactions.push({
+        id: 'tx_' + Date.now(),
+        productId: product.id,
+        productName: product.productName,
+        buyer: user.email,
+        seller: product.seller,
+        quantity: qty,
+        price: product.price,
+        totalPrice: totalPrice,
+        txHash: txHash,
+        trackingCode: trackingCode,
+        status: 'completed',
+        date: new Date().toISOString()
+      });
+      localStorage.setItem(STORAGE_KEY_TRANSACTIONS, JSON.stringify(transactions));
+      
+      const trackingCodes = JSON.parse(localStorage.getItem(STORAGE_KEY_TRACKING) || '[]');
+      trackingCodes.push({
+        code: trackingCode,
+        product: product.productName,
+        seller: product.seller,
+        quantity: qty,
+        status: 'Processing',
+        date: new Date().toLocaleDateString('id-ID'),
+        txHash: txHash
+      });
+      localStorage.setItem(STORAGE_KEY_TRACKING, JSON.stringify(trackingCodes));
+      
+      const pointsEarned = Math.floor(totalPrice / 1000);
+      awardPointsToUser(user.email, pointsEarned);
+      
+      alert(`✅ Pembelian berhasil!\n\nTx Hash: ${txHash.slice(0, 16)}...\nTracking Code: ${trackingCode}\nAnda mendapatkan ${pointsEarned} poin!`);
+      
+      loadProducts();
+      updateMyTrackingCodes();
+    }
+
+    // Award points to user
+    function awardPointsToUser(email, points) {
+      const users = JSON.parse(localStorage.getItem(STORAGE_KEY_USERS) || '[]');
+      const userIndex = users.findIndex(u => u.email === email);
+      
+      if (userIndex !== -1) {
+        users[userIndex].points = (users[userIndex].points || 0) + points;
+        localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(users));
+        
+        const currentUser = getCurrentUser();
+        if (currentUser && currentUser.email === email) {
+          currentUser.points = users[userIndex].points;
+          setCurrentUser(currentUser);
+          updateUserUI();
+        }
+      }
+    }
+
+    // ---------- Tracking management ----------
+    function updateMyTrackingCodes(){
+      const container = document.getElementById('myTrackingCodes');
+      if (!container) return;
+      
+      const trackingCodes = JSON.parse(localStorage.getItem(STORAGE_KEY_TRACKING) || '[]');
+      const currentUser = getCurrentUser();
+      
+      if (!currentUser) return;
+      
+      const userTrackingCodes = trackingCodes.filter(tc => 
+        tc.buyer === currentUser.email || tc.seller === currentUser.email
+      );
+      
+      if (userTrackingCodes.length === 0) {
+        container.innerHTML = '<p style="color:#666; text-align:center; padding:2rem">Belum ada transaksi. Mulai jual atau beli minyak jelantah untuk mendapatkan kode tracking!</p>';
+        return;
+      }
+      
+      container.innerHTML = userTrackingCodes.map(item => `
+        <div style="background:#f9f9f9;padding:1rem;border-radius:10px;margin-bottom:1rem;border-left:4px solid #4CAF50">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+            <strong style="color:#4CAF50">${escapeHtml(item.code)}</strong>
+            <span style="background:#e8f5e8;color:#4CAF50;padding:4px 12px;border-radius:20px;font-size:0.8rem">${escapeHtml(item.status)}</span>
+          </div>
+          <div style="color:#666;font-size:0.9rem">
+            <div>📦 ${escapeHtml(item.product)}</div>
+            <div>👤 ${escapeHtml(item.seller)}</div>
+            <div>📅 ${escapeHtml(item.date)}</div>
+            ${item.txHash ? `<div>🔗 Tx: ${escapeHtml(String(item.txHash).slice(0, 16))}...</div>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Track order
+    function trackOrder(){
+      const code = document.getElementById('trackingCode')?.value?.trim();
+      if (!code) return alert('Masukkan kode tracking!');
+      
+      const trackingCodes = JSON.parse(localStorage.getItem(STORAGE_KEY_TRACKING) || '[]');
+      const trackingItem = trackingCodes.find(tc => tc.code === code);
+      
+      if (!trackingItem) {
+        alert('❌ Kode tracking tidak ditemukan!');
+        return;
+      }
+      
+      const container = document.getElementById('myTrackingCodes');
+      if (!container) return alert(`Tracking ditemukan:\n\nProduk: ${trackingItem.product}\nStatus: ${trackingItem.status}`);
+      
+      container.innerHTML = `
+        <div style="padding:1rem;background:#e8f5e8;border-radius:10px">
+          <h4 style="color:#4CAF50; margin-bottom: 1rem">🔍 Hasil Tracking: ${escapeHtml(trackingItem.code)}</h4>
+          <p><strong>Produk:</strong> ${escapeHtml(trackingItem.product)}</p>
+          <p><strong>Penjual:</strong> ${escapeHtml(trackingItem.seller)}</p>
+          <p><strong>Status:</strong> ${escapeHtml(trackingItem.status)}</p>
+          <p><strong>Tanggal:</strong> ${escapeHtml(trackingItem.date)}</p>
+          ${trackingItem.txHash ? `<p><strong>Tx Hash:</strong> ${escapeHtml(trackingItem.txHash)}</p>` : ''}
+        </div>
+      `;
+    }
+
+    // ---------- Sell form ----------
+    function submitSellForm(){
+      const user = getCurrentUser();
+      
+      if (!user) {
+        alert('Silakan login terlebih dahulu!');
+        return;
+      }
+      
+      try {
+        const product = collectProductData();
+        
+        const productId = 'product_' + Date.now();
+        const txHash = generateBlockchainHash();
+        
+        const newProduct = {
+          id: productId,
+          productName: product.productName,
+          price: parseFloat(product.price) || 0,
+          location: product.location,
+          description: product.description,
+          quantity: parseFloat(product.quantity) || 0,
+          seller: user.name || user.email,
+          qualityScore: Math.floor(Math.random() * 20) + 80,
+          txHash: txHash,
+          createdAt: new Date().toISOString()
+        };
+
+        const products = JSON.parse(localStorage.getItem(STORAGE_KEY_PRODUCTS) || '[]');
+        products.push(newProduct);
+        localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
+        
+        const trackingCode = generateTrackingCode();
+        const trackingCodes = JSON.parse(localStorage.getItem(STORAGE_KEY_TRACKING) || '[]');
+        trackingCodes.push({
+          code: trackingCode,
+          product: newProduct.productName,
+          seller: newProduct.seller,
+          quantity: newProduct.quantity,
+          status: 'Available for Sale',
+          date: new Date().toLocaleDateString('id-ID'),
+          txHash: txHash
+        });
+        localStorage.setItem(STORAGE_KEY_TRACKING, JSON.stringify(trackingCodes));
+        
+        alert(`✅ Produk berhasil didaftarkan!\n\nProduct ID: ${productId}\nTx Hash: ${txHash.slice(0, 16)}...\nTracking Code: ${trackingCode}`);
+        
+        document.getElementById('sellForm').reset();
+        
+      } catch (e) {
+        alert('Gagal daftarkan produk: ' + (e.message || e));
+        console.error(e);
+      }
+    }
+
+    function collectProductData(){
+      const required = ['productName','quantity','price','location','description'];
+      const out = {};
+      for (const id of required) {
+        const el = document.getElementById(id);
+        if (!el) throw new Error('Field ' + id + ' tidak ditemukan');
+        if (!el.value || !el.value.trim()) throw new Error('Field ' + id + ' harus diisi!');
+        out[id] = el.value.trim();
+      }
+      return out;
+    }
+
+    // ---------- Rewards System ----------
+    function loadRewardsCatalog(){
+      const rewards = [
+        { id: 'voucher10k', title: 'Voucher Rp 10.000', description: 'Voucher belanja senilai Rp 10.000', cost: 100 },
+        { id: 'voucher25k', title: 'Voucher Rp 25.000', description: 'Voucher belanja senilai Rp 25.000', cost: 250 },
+        { id: 'voucher50k', title: 'Voucher Rp 50.000', description: 'Voucher belanja senilai Rp 50.000', cost: 500 },
+        { id: 'discount5', title: 'Diskon 5%', description: 'Diskon 5% untuk pembelian berikutnya', cost: 300 },
+        { id: 'freeshipping', title: 'Gratis Ongkir', description: 'Gratis ongkos kirim untuk pembelian berikutnya', cost: 200 }
+      ];
+      
+      showRewardsModal(rewards);
+    }
+
+    function showRewardsModal(rewardsList) {
+      const modal = document.getElementById('rewardsModal');
+      const rewardsListEl = document.getElementById('rewardsList');
+      const currentUser = getCurrentUser();
+      
+      if (!modal || !rewardsListEl || !currentUser) return;
+      
+      rewardsListEl.innerHTML = rewardsList.map(reward => `
+        <div class="reward-item">
+          <h3 style="margin-bottom: 0.5rem;">${reward.title}</h3>
+          <p style="color: #666; margin-bottom: 1rem;">${reward.description}</p>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-weight: bold; color: #4CAF50;">${reward.cost} pts</span>
+            <button 
+              class="btn-primary" 
+              onclick="redeemReward('${reward.id}', ${reward.cost}, '${reward.title}')"
+              ${(currentUser.points || 0) < reward.cost ? 'disabled' : ''}
+              style="padding: 8px 16px; font-size: 0.9rem;"
+            >
+              ${(currentUser.points || 0) < reward.cost ? 'Poin Tidak Cukup' : 'Tukarkan'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+      
+      modal.style.display = 'block';
+    }
+
+    function redeemReward(rewardId, cost, title) {
+      const user = getCurrentUser();
+      if (!user) {
+        alert('Silakan login terlebih dahulu!');
+        return;
+      }
+      
+      if ((user.points || 0) < cost) {
+        alert(`Poin tidak cukup! Anda memiliki ${user.points || 0} poin, butuh ${cost} poin.`);
+        return;
+      }
+      
+      const confirmRedeem = confirm(`Konfirmasi penukaran:\n\n${title}\nBiaya: ${cost} poin\n\nLanjutkan?`);
+      if (!confirmRedeem) return;
+      
+      const users = JSON.parse(localStorage.getItem(STORAGE_KEY_USERS) || '[]');
+      const userIndex = users.findIndex(u => u.email === user.email);
+      
+      if (userIndex !== -1) {
+        users[userIndex].points = (users[userIndex].points || 0) - cost;
+        localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(users));
+        
+        user.points = users[userIndex].points;
+        setCurrentUser(user);
+        updateUserUI();
+        
+        const voucherCode = 'VOUCHER-' + rewardId.toUpperCase() + '-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+        
+        alert(`🎉 Penukaran berhasil!\n\n${title}\nKode Voucher: ${voucherCode}\nSisa poin: ${user.points}`);
+        
+        closeModalById('rewardsModal');
+      }
+    }
+
+    // Modal utilities
+    function closeModalById(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.style.display = 'none';
+      }
+    }
+
+    function closeCSModal() {
+      document.getElementById('csModal').style.display = 'none';
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const modals = document.getElementsByClassName('modal');
+      for (let i = 0; i < modals.length; i++) {
+        if (event.target == modals[i]) {
+          modals[i].style.display = 'none';
+        }
+      }
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const navMenu = document.getElementById('navMenu');
+      navMenu.classList.toggle('active');
+    }
+
+    // Customer Support Modal
+    function openCSModal() {
+      document.getElementById('csModal').style.display = 'block';
+    }
+
+    // Initialize Charts (hanya 2 chart)
+    function initializeCharts() {
+      // Carbon Impact Chart
+      const carbonCtx = document.getElementById('carbonChart');
+      if (carbonCtx) {
+        const transactions = JSON.parse(localStorage.getItem(STORAGE_KEY_TRANSACTIONS) || '[]');
+        const totalOil = transactions.reduce((sum, tx) => sum + parseFloat(tx.quantity || 0), 0);
+        
+        const carbonReduction = totalOil * 2.5;
+        const waterSaved = totalOil * 15;
+        const landSaved = totalOil * 0.1;
+
+        new Chart(carbonCtx, {
+          type: 'bar',
+          data: {
+            labels: ['Pengurangan CO₂', 'Air Terhemat', 'Lahan Terhemat'],
+            datasets: [{
+              label: 'Dampak Lingkungan',
+              data: [carbonReduction, waterSaved, landSaved],
+              backgroundColor: [
+                'rgba(76, 175, 80, 0.8)',
+                'rgba(54, 162, 235, 0.8)',
+                'rgba(255, 159, 64, 0.8)'
+              ],
+              borderColor: [
+                'rgba(76, 175, 80, 1)',
+                'rgba(54, 162, 235, 1)',
+                'rgba(255, 159, 64, 1)'
+              ],
+              borderWidth: 1
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              title: {
+                display: true,
+                text: 'Dampak Lingkungan Positif'
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    let unit = '';
+                    if (context.label === 'Pengurangan CO₂') unit = ' kg CO₂';
+                    else if (context.label === 'Air Terhemat') unit = ' liter';
+                    else if (context.label === 'Lahan Terhemat') unit = ' m²';
+                    return context.parsed.y.toFixed(1) + unit;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      // Sales Trend Chart
+      const salesCtx = document.getElementById('salesTrendChart');
+      if (salesCtx) {
+        const transactions = JSON.parse(localStorage.getItem(STORAGE_KEY_TRANSACTIONS) || '[]');
+        
+        const dailySales = {};
+        const last7Days = [];
+        
+        for (let i = 6; i >= 0; i--) {
+          const date = new Date();
+          date.setDate(date.getDate() - i);
+          const dateStr = date.toISOString().split('T')[0];
+          last7Days.push(dateStr);
+          dailySales[dateStr] = 0;
+        }
+
+        transactions.forEach(tx => {
+          const txDate = new Date(tx.date).toISOString().split('T')[0];
+          if (dailySales.hasOwnProperty(txDate)) {
+            dailySales[txDate] += parseFloat(tx.totalPrice || 0);
+          }
+        });
+
+        const salesData = last7Days.map(date => dailySales[date]);
+
+        new Chart(salesCtx, {
+          type: 'line',
+          data: {
+            labels: last7Days.map(date => {
+              const d = new Date(date);
+              return d.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric' });
+            }),
+            datasets: [{
+              label: 'Pendapatan Harian (Rp)',
+              data: salesData,
+              backgroundColor: 'rgba(153, 102, 255, 0.2)',
+              borderColor: 'rgba(153, 102, 255, 1)',
+              borderWidth: 3,
+              tension: 0.4,
+              fill: true
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              title: {
+                display: true,
+                text: 'Trend Penjualan 7 Hari Terakhir'
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: {
+                  callback: function(value) {
+                    if (value >= 1000000) {
+                      return 'Rp' + (value / 1000000).toFixed(1) + 'Jt';
+                    } else if (value >= 1000) {
+                      return 'Rp' + (value / 1000).toFixed(0) + 'Rb';
+                    }
+                    return 'Rp' + value;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // Initialize when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      initializeData();
+      updateUserUI();
+      
+      const currentUser = getCurrentUser();
+      if (!currentUser) {
+        window.location.href = 'auth.html';
+        return;
+      }
+      
+      // Update stats
+      const products = JSON.parse(localStorage.getItem(STORAGE_KEY_PRODUCTS) || '[]');
+      const transactions = JSON.parse(localStorage.getItem(STORAGE_KEY_TRANSACTIONS) || '[]');
+      
+      document.getElementById('totalTransactions').textContent = transactions.length;
+      document.getElementById('activeSellers').textContent = new Set(products.map(p => p.seller)).size;
+      
+      const totalOilSold = transactions.reduce((sum, tx) => sum + (tx.quantity || 0), 0);
+      document.getElementById('totalOilSold').textContent = numberWithCommas(totalOilSold) + 'L';
+      
+      setTimeout(initializeCharts, 300);
+      
+      console.log('🚀 JELCLE Marketplace Ready!');
+    });
+  </script>
+</body>
+</html>

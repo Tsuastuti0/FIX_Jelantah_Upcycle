@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JelantahChain - Admin Panel</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .admin-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .admin-stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .admin-stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        .admin-section {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th, .admin-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .admin-table th {
+            background: #f5f5f5;
+            font-weight: 600;
+        }
+
+        .admin-table tr:hover {
+            background: #f9f9f9;
+        }
+
+        .btn-edit {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+
+        .btn-delete {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-approve {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+
+        .status-pending {
+            color: #FF9800;
+            font-weight: bold;
+        }
+
+        .status-approved {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .status-rejected {
+            color: #f44336;
+            font-weight: bold;
+        }
+
+        .admin-tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .admin-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+
+        .admin-tab.active {
+            border-bottom: 2px solid #4CAF50;
+            color: #4CAF50;
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .chart-placeholder {
+            height: 300px;
+            background: linear-gradient(45deg, #f5f5f5, #e0e0e0);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo" onclick="showAdminPage('dashboard')">
+                <img src="images/logo.png" alt="JelantahChain Logo" class="logo-image">
+                JELCLE - Admin
+            </div>
+            <div class="nav-menu">
+                <a class="nav-item active" onclick="showAdminPage('dashboard')">Dashboard</a>
+                <a class="nav-item" onclick="showAdminPage('products')">Kelola Produk</a>
+                <a class="nav-item" onclick="showAdminPage('users')">Kelola User</a>
+                <a class="nav-item" onclick="showAdminPage('transactions')">Transaksi</a>
+                <a class="nav-item" onclick="showAdminPage('rewards')">Kelola Rewards</a>
+                <div class="user-section">
+                    <div class="user-info" id="adminUserInfo">
+                        👤 <span id="adminUserEmail">admin@jelantah.com</span>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="admin-container">
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <h1>📊 Dashboard Admin</h1>
+            
+            <div class="admin-stats">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-number" id="totalUsers">0</div>
+                    <div>Total User</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-number" id="totalProducts">0</div>
+                    <div>Total Produk</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-number" id="totalTransactions">0</div>
+                    <div>Total Transaksi</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-number" id="totalRevenue">Rp 0</div>
+                    <div>Total Pendapatan</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-number" id="pendingApprovals">0</div>
+                    <div>Menunggu Approval</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>📈 Statistik Penjualan Bulan Ini</h3>
+                <div class="chart-placeholder">
+                    📊 Grafik Statistik Penjualan
+                    <br>
+                    <small>(Dalam implementasi nyata, akan ada chart JS)</small>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h3>🚀 Aktivitas Terbaru</h3>
+                <div id="recentActivities">
+                    <!-- Aktivitas akan dimuat via JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Kelola Produk Tab -->
+        <div id="products" class="tab-content">
+            <h1>🛍️ Kelola Produk</h1>
+            
+            <div class="admin-section">
+                <h3>⏳ Produk Menunggu Approval</h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Nama Produk</th>
+                            <th>Penjual</th>
+                            <th>Harga</th>
+                            <th>Lokasi</th>
+                            <th>Tanggal</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pendingProductsTable">
+                        <!-- Data akan dimuat via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="admin-section">
+                <h3>✅ Semua Produk Tersedia</h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Nama Produk</th>
+                            <th>Penjual</th>
+                            <th>Harga</th>
+                            <th>Stok (L)</th>
+                            <th>Lokasi</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allProductsTable">
+                        <!-- Data akan dimuat via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Kelola User Tab -->
+        <div id="users" class="tab-content">
+            <h1>👥 Kelola User</h1>
+            
+            <div class="admin-section">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Poin</th>
+                            <th>Bergabung</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTable">
+                        <!-- Data akan dimuat via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Transaksi Tab -->
+        <div id="transactions" class="tab-content">
+            <h1>💳 Transaksi</h1>
+            
+            <div class="admin-section">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID Transaksi</th>
+                            <th>Produk</th>
+                            <th>Pembeli</th>
+                            <th>Penjual</th>
+                            <th>Jumlah</th>
+                            <th>Total</th>
+                            <th>Tanggal</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsTable">
+                        <!-- Data akan dimuat via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Kelola Rewards Tab -->
+        <div id="rewards" class="tab-content">
+            <h1>🎁 Kelola Rewards</h1>
+            
+            <button class="btn-primary" onclick="showAddRewardModal()" style="margin-bottom: 1rem;">
+                ➕ Tambah Reward Baru
+            </button>
+
+            <div class="admin-section">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Nama Reward</th>
+                            <th>Deskripsi</th>
+                            <th>Poin</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rewardsTable">
+                        <!-- Data akan dimuat via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal untuk Tambah/Edit Reward -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRewardModal()">&times;</span>
+            <h2 id="rewardModalTitle">Tambah Reward Baru</h2>
+            <form id="rewardForm">
+                <input type="hidden" id="rewardId">
+                <div class="form-group">
+                    <label for="rewardName">Nama Reward</label>
+                    <input type="text" id="rewardName" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="rewardDescription">Deskripsi</label>
+                    <textarea id="rewardDescription" class="form-input form-textarea" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="rewardPoints">Poin yang Dibutuhkan</label>
+                    <input type="number" id="rewardPoints" class="form-input" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="rewardStatus">Status</label>
+                    <select id="rewardStatus" class="form-input">
+                        <option value="active">Aktif</option>
+                        <option value="inactive">Nonaktif</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Simpan Reward</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
